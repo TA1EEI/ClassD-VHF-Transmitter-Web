@@ -16,6 +16,24 @@ A zero-install, browser-sandboxed Proof-of-Concept (PoC) demonstrating near-fiel
 
 ---
 
+## Tested Devices & Compatibility Matrix
+
+RF emission strength and center frequency vary significantly depending on the smartphone's audio codec, Class-D amplifier IC, PCB trace geometry, and browser DSP pipeline.
+
+| Device Model | OS & Browser | Sample Rate | Carrier / Wave | Observed VHF Freq | Receiver & Mode | Approx. Range | Result |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `[Samsung S24 FE]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (AM) | `32 cm` | ✅ Confirmed |
+| `[Samsung S24 FE]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (FM) | `8 cm` | ✅ Confirmed |
+| `[Samsung S24 FE]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (USB/CW) | `-` | ❌ No Signal |
+| `[Samsung S10 FE+]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (AM) | `3 cm` | ⚠️ Weak |
+| `[Samsung S10 FE+]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (FM) | `-` | ❌ No Signal |
+| `[Samsung S10 FE+]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (USB/CW) | `-` | ❌ No Signal |
+| *Submit yours!* | — | — | — | — | — | — | [Report Here](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions/1) |
+
+> **Have you tested this on your device?** Even negative results (no detectable signal) are valuable for hardware security mapping. Please share your findings in the pinned **[Hardware Compatibility Reports](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions/1)** thread!
+
+---
+
 ## Overview & Threat Model Shift
 
 While the original [ClassD-VHF-Transmitter](https://github.com/TA1EEI/ClassD-VHF-Transmitter) required installing a native Android APK and invoking the low-level `AudioTrack` API, this project demonstrates that the same physical-layer leakage vector is reachable **entirely from within an unprivileged mobile web browser**.
@@ -59,17 +77,6 @@ This architectural shift expands the side-channel attack surface: any web page o
 3. Tune a nearby handheld VHF transceiver or SDR to **AM mode** around `144.000 MHz` (scan slightly up/down depending on your phone's internal clock/amp topology).
 4. Hold the receiver's antenna in close proximity (near-field) to the smartphone's speaker/amplifier region.
 5. Enter a test callsign/message (e.g., `CQ CQ DE TA1EEI`) and tap **TRANSMIT**.
-
-### Empirical Verification
-
-| Component | Details |
-| :--- | :--- |
-| **Transmitting Device** | `[e.g., Smartphone Model]` |
-| **Browser & OS** | `[e.g., Chrome on Android]` |
-| **Reported Sample Rate** | `[e.g., 48000 Hz]` |
-| **Carrier & Waveform** | `[e.g., 21.0 kHz, Sine / Square]` |
-| **Receiver & Mode** | `[e.g., VHF Handheld / SDR, AM @ 144.000 MHz]` |
-| **Effective Range** | Near-field (`[e.g., ~X cm]`) |
 
 ---
 
