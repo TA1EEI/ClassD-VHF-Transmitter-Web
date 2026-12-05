@@ -16,21 +16,18 @@ A zero-install, browser-sandboxed Proof-of-Concept (PoC) demonstrating near-fiel
 
 ---
 
-## Tested Devices & Compatibility Matrix
+## Tested Devices & Compatibility Database
 
-RF emission strength and center frequency vary significantly depending on the smartphone's audio codec, Class-D amplifier IC, PCB trace geometry, and browser DSP pipeline.
+RF emission strength, center frequency, and effective range vary significantly depending on the device's audio codec, Class-D amplifier IC, chassis shielding, and browser DSP pipeline.
 
-| Device Model | OS & Browser | Sample Rate | Carrier / Wave | Observed VHF Freq | Receiver & Mode | Approx. Range | Result |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[Samsung S24 FE]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (AM) | `32 cm` | ✅ Confirmed |
-| `[Samsung S24 FE]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (FM) | `8 cm` | ✅ Confirmed |
-| `[Samsung S24 FE]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (USB/CW) | `-` | ❌ No Signal |
-| `[Samsung S10 FE+]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (AM) | `3 cm` | ⚠️ Weak |
-| `[Samsung S10 FE+]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (FM) | `-` | ❌ No Signal |
-| `[Samsung S10 FE+]` | Android / Chrome | `48000 Hz` | `21.0 kHz` / Sine | `144.000 MHz` | `[Quensheng UV K6]` (USB/CW) | `-` | ❌ No Signal |
-| *Submit yours!* | — | — | — | — | — | — | [Report Here](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions/1) |
+[![View Database](https://img.shields.io/badge/View_Database-devices.csv-2f81f7?style=for-the-badge&logo=github)](devices.csv)
+[![Submit Report](https://img.shields.io/badge/Submit_Report-Discussions-2ea44f?style=for-the-badge&logo=github)](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions)
 
-> **Have you tested this on your device?** Even negative results (no detectable signal) are valuable for hardware security mapping. Please share your findings in the pinned **[Hardware Compatibility Reports](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions/1)** thread!
+* **Baseline Highlight:** Up to **32 cm** near-field reception observed on **Samsung S24 FE** (Android / Chrome, `21.0 kHz` Sine, `144.000 MHz` AM via Quansheng UV-K6).
+* **Full Searchable Matrix:** Browse all verified positive and negative hardware measurements in [`devices.csv`](devices.csv).
+
+> [!TIP]
+> **Tested this on your own device?** Negative results (no detectable signal) are just as valuable for TEMPEST hardware mapping. Share your measurements in **[Discussions](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions/1)** or open a PR to append a row to `devices.csv`.
 
 ---
 
