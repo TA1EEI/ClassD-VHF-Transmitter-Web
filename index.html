@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Class-D VHF Transmitter (Web PoC)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --tx: #f85149;
+      --ok: #3fb950;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+    body {
+      margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+      display: flex; justify-content: center; min-height: 100vh;
+    }
+    .container { width: 100%; max-width: 520px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 14px;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+    .led {
+      width: 12px; height: 12px; border-radius: 50%; background: #30363d;
+      display: inline-block; transition: background 0.05s, box-shadow 0.05s;
+    }
+    .led.on { background: var(--tx); box-shadow: 0 0 12px var(--tx); }
+    .subtitle { font-size: 0.82rem; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
+    .warning {
+      background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.4);
+      color: #ffa198; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; margin-bottom: 14px;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 6px; }
+    input[type="text"], select {
+      width: 100%; padding: 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 1rem; outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .val { font-size: 0.85rem; min-width: 68px; text-align: right; font-weight: 600; }
+    .toggle { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.85rem; cursor: pointer; }
+    .btns { display: flex; gap: 10px; margin-top: 16px; }
+    button {
+      flex: 1; padding: 13px; border: none; border-radius: 8px; font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; transition: opacity 0.15s;
+    }
+    #txBtn { background: var(--accent); color: #fff; }
+    #stopBtn { background: var(--tx); color: #fff; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .morse-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-size: 1.05rem; letter-spacing: 2px; word-break: break-all;
+      min-height: 48px; color: var(--ok); margin-top: 10px;
+    }
+    .meta { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; margin-top: 10px; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1><span id="txLed" class="led"></span>Class-D VHF Transmitter</h1>
+      <p class="subtitle">
+        Web Audio API Proof-of-Concept for smartphone Class-D amplifier PWM harmonic OOK/Morse emission (TEMPEST).
+      </p>
+
+      <div class="warning">
+        Set device media volume to <strong>100%</strong> and place an AM-mode VHF receiver (~144.000 MHz) near the phone speaker/amplifier area. Avoid using headphones.
+      </div>
+
+      <label for="msgInput">Message (A-Z, 0-9)</label>
+      <input type="text" id="msgInput" value="CQ CQ DE TA1EEI" maxlength="120" />
+
+      <div class="row">
+        <div>
+          <label for="freqRange">Ultrasonic Carrier</label>
+          <div class="range-wrap">
+            <input type="range" id="freqRange" min="17000" max="22500" step="100" value="21000" />
+            <span class="val" id="freqVal">21.0 kHz</span>
+          </div>
+        </div>
+        <div>
+          <label for="wpmRange">Speed (WPM)</label>
+          <div class="range-wrap">
+            <input type="range" id="wpmRange" min="5" max="30" step="1" value="15" />
+            <span class="val" id="wpmVal">15 WPM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="waveSelect">Waveform</label>
+          <select id="waveSelect">
+            <option value="sine" selected>Sine (Pure Ultrasonic)</option>
+            <option value="square">Square (Rich Harmonics)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <label class="toggle">
+            <input type="checkbox" id="loopChk" /> Beacon Loop Mode
+          </label>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="txBtn">TRANSMIT</button>
+        <button id="stopBtn" disabled>STOP</button>
+      </div>
+
+      <label>Morse Preview</label>
+      <div class="morse-box" id="morsePreview"></div>
+
+      <div class="meta">
+        <span id="statusText">Status: Idle</span>
+        <span id="srText">Sample Rate: --</span>
+      </div>
+    </div>
+
+    <div class="meta" style="justify-content:center; gap:14px;">
+      <a href="https://github.com/TA1EEI/ClassD-VHF-Transmitter" target="_blank">GitHub Repo</a>
+      <span>•</span>
+      <a href="https://doi.org/10.5281/zenodo.23082466" target="_blank">Zenodo DOI</a>
+    </div>
+  </div>
+
+  <script>
+    const MORSE = {
+      A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.",
+      G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..",
+      M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.",
+      S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-",
+      Y: "-.--", Z: "--..",
+      0: "-----", 1: ".----", 2: "..---", 3: "...--", 4: "....-",
+      5: ".....", 6: "-....", 7: "--...", 8: "---..", 9: "----.",
+      "/": "-..-.", "?": "..--..", ".": ".-.-.-", "-": "-....-"
+    };
+
+    const msgInput = document.getElementById("msgInput");
+    const freqRange = document.getElementById("freqRange");
+    const freqVal = document.getElementById("freqVal");
+    const wpmRange = document.getElementById("wpmRange");
+    const wpmVal = document.getElementById("wpmVal");
+    const waveSelect = document.getElementById("waveSelect");
+    const loopChk = document.getElementById("loopChk");
+    const txBtn = document.getElementById("txBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const morsePreview = document.getElementById("morsePreview");
+    const statusText = document.getElementById("statusText");
+    const srText = document.getElementById("srText");
+    const txLed = document.getElementById("txLed");
+
+    let audioCtx = null;
+    let osc = null;
+    let gainNode = null;
+    let isTransmitting = false;
+    let timers = [];
+
+    function textToMorse(text) {
+      return text.toUpperCase().trim().split(/\s+/).map(word =>
+        [...word].map(ch => MORSE[ch] || "").filter(Boolean).join(" ")
+      ).filter(Boolean).join(" / ");
+    }
+
+    function updatePreview() {
+      morsePreview.textContent = textToMorse(msgInput.value) || "---";
+    }
+
+    freqRange.addEventListener("input", () => {
+      freqVal.textContent = (freqRange.value / 1000).toFixed(1) + " kHz";
+    });
+    wpmRange.addEventListener("input", () => {
+      wpmVal.textContent = wpmRange.value + " WPM";
+    });
+    msgInput.addEventListener("input", updatePreview);
+    updatePreview();
+
+    function clearAllTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function stopTX() {
+      isTransmitting = false;
+      clearAllTimers();
+      txLed.classList.remove("on");
+      if (gainNode && audioCtx) {
+        try {
+          gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+          gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+        } catch (_) {}
+      }
+      if (osc) {
+        try { osc.stop(); osc.disconnect(); } catch (_) {}
+        osc = null;
+      }
+      txBtn.disabled = false;
+      stopBtn.disabled = true;
+      statusText.textContent = "Status: Idle";
+    }
+
+    function buildTimeline(text, unit) {
+      const events = []; // { on: bool, dur: sec }
+      const words = text.toUpperCase().trim().split(/\s+/).filter(Boolean);
+
+      words.forEach((word, wIdx) => {
+        const chars = [...word].filter(c => MORSE[c]);
+        chars.forEach((ch, cIdx) => {
+          const code = MORSE[ch];
+          [...code].forEach((sym, sIdx) => {
+            events.push({ on: true, dur: sym === "-" ? unit * 3 : unit });
+            if (sIdx < code.length - 1) events.push({ on: false, dur: unit });
+          });
+          if (cIdx < chars.length - 1) events.push({ on: false, dur: unit * 3 });
+        });
+        if (wIdx < words.length - 1) events.push({ on: false, dur: unit * 7 });
+      });
+      return events;
+    }
+
+    async function startTX() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        try {
+          audioCtx = new AudioContextClass({ sampleRate: 48000 });
+        } catch (_) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      const sr = audioCtx.sampleRate;
+      srText.textContent = `Sample Rate: ${sr} Hz`;
+
+      const freq = Number(freqRange.value);
+      if (freq >= sr / 2) {
+        statusText.textContent = `Error: Freq >= Nyquist (${sr / 2} Hz)`;
+        return;
+      }
+
+      isTransmitting = true;
+      txBtn.disabled = true;
+      stopBtn.disabled = false;
+      statusText.textContent = `TX: ${(freq / 1000).toFixed(1)} kHz (${waveSelect.value})`;
+
+      const unit = 1.2 / Number(wpmRange.value);
+      const events = buildTimeline(text, unit);
+
+      osc = audioCtx.createOscillator();
+      gainNode = audioCtx.createGain();
+      osc.type = waveSelect.value;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start();
+
+      const startTime = audioCtx.currentTime + 0.05;
+      let t = startTime;
+
+      events.forEach(ev => {
+        const offsetMs = (t - audioCtx.currentTime) * 1000;
+        gainNode.gain.setValueAtTime(ev.on ? 1.0 : 0.0, t);
+        timers.push(setTimeout(() => {
+          if (isTransmitting) txLed.classList.toggle("on", ev.on);
+        }, Math.max(0, offsetMs)));
+        t += ev.dur;
+      });
+
+      gainNode.gain.setValueAtTime(0.0, t);
+      const totalMs = (t - audioCtx.currentTime) * 1000;
+
+      timers.push(setTimeout(() => {
+        txLed.classList.remove("on");
+        if (isTransmitting && loopChk.checked) {
+          stopTX();
+          timers.push(setTimeout(() => startTX(), 1500));
+        } else {
+          stopTX();
+        }
+      }, Math.max(0, totalMs + 50)));
+    }
+
+    txBtn.addEventListener("click", startTX);
+    stopBtn.addEventListener("click", stopTX);
+  </script>
+</body>
+</html>
