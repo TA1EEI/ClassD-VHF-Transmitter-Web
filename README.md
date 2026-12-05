@@ -1,5 +1,11 @@
 <div align="center">
 
+<a href="https://ta1eei.github.io/ClassD-VHF-Transmitter-Web/">
+  <img src="https://img.shields.io/badge/🚀_LAUNCH_LIVE_DEMO-OPEN_IN_BROWSER-2ea44f?style=for-the-badge" height="54" alt="Launch Live Demo" />
+</a>
+
+<br /><br />
+
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=for-the-badge&logo=github)](https://ta1eei.github.io/ClassD-VHF-Transmitter-Web/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.24866841-007ec6?style=for-the-badge)](https://doi.org/10.5281/zenodo.24866841)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--1628--2183-a6ce39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0001-1628-2183)
