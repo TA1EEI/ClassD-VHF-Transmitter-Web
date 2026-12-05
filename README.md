@@ -121,3 +121,9 @@ If you reference this browser-based PoC in academic or security research, please
   doi          = {10.5281/zenodo.24866841},
   url          = {[https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web)}
 }
+
+```
+
+<img width="547" height="761" alt="image" src="https://github.com/user-attachments/assets/1328da1f-b666-4e8c-a59b-43aba89af2bd" />
+
+
