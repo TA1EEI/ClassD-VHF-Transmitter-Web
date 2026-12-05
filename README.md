@@ -1,7 +1,7 @@
 <div align="center">
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=for-the-badge&logo=github)](https://ta1eei.github.io/ClassD-VHF-Transmitter-Web/)
-[![DOI](https://img.shields.io/badge/DOI-PENDING_ZENODO_ID-007ec6?style=for-the-badge)](https://zenodo.org/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.24866841-007ec6?style=for-the-badge)](https://doi.org/10.5281/zenodo.24866841)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--1628--2183-a6ce39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0001-1628-2183)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
@@ -21,7 +21,7 @@ A zero-install, browser-sandboxed Proof-of-Concept (PoC) demonstrating near-fiel
 RF emission strength, center frequency, and effective range vary significantly depending on the device's audio codec, Class-D amplifier IC, chassis shielding, and browser DSP pipeline.
 
 [![View Database](https://img.shields.io/badge/View_Database-devices.csv-2f81f7?style=for-the-badge&logo=github)](devices.csv)
-[![Submit Report](https://img.shields.io/badge/Submit_Report-Discussions-2ea44f?style=for-the-badge&logo=github)](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions)
+[![Submit Report](https://img.shields.io/badge/Submit_Report-Discussions-2ea44f?style=for-the-badge&logo=github)](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web/discussions/1)
 
 * **Baseline Highlight:** Up to **32 cm** near-field reception observed on **Samsung S24 FE** (Android / Chrome, `21.0 kHz` Sine, `144.000 MHz` AM via Quansheng UV-K6).
 * **Full Searchable Matrix:** Browse all verified positive and negative hardware measurements in [`devices.csv`](devices.csv).
@@ -112,6 +112,6 @@ If you reference this browser-based PoC in academic or security research, please
   year         = {2026},
   publisher    = {Zenodo},
   version      = {v1.0.0},
-  doi          = {PENDING_ZENODO_DOI},
+  doi          = {10.5281/zenodo.24866841},
   url          = {[https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web)}
 }
