@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or reference this browser-based TEMPEST PoC in your research, please cite it using the metadata below."
 title: "ClassD-VHF-Transmitter-Web: Browser-Based Audio-to-VHF Covert Channel"
 type: software
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web"
