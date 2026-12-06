@@ -141,7 +141,7 @@ If you reference this browser-based PoC in academic or security research, please
   publisher    = {Zenodo},
   version      = {v1.0.0},
   doi          = {10.5281/zenodo.24866841},
-  url          = {[https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web)}
+  url          = [https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web)
 }
 ```
 
