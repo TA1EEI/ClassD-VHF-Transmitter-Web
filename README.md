@@ -139,7 +139,7 @@ If you reference this browser-based PoC in academic or security research, please
   title        = {ClassD-VHF-Transmitter-Web: Browser-Based Audio-to-VHF Covert Channel},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {v1.0.0},
+  version      = {v1.1.0},
   doi          = {10.5281/zenodo.24866841},
   url          = {https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web}
 }
