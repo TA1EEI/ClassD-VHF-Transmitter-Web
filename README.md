@@ -145,4 +145,4 @@ If you reference this browser-based PoC in academic or security research, please
 }
 ```
 
-<img width="547" height="761" alt="image" src="https://github.com/user-attachments/assets/1328da1f-b666-4e8c-a59b-43aba89af2bd" />
+<img width="602" height="800" alt="image" src="https://github.com/user-attachments/assets/04699ccc-a9fc-44eb-845b-e2044b0ed801" />
