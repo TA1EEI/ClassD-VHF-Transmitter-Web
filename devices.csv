@@ -1,4 +1,4 @@
 Device,OS / Browser,Sample Rate,Carrier,VHF Freq,Receiver,AM,FM,USB/CW
 Samsung S24 FE,Android / Chrome,48000 Hz,22.5 kHz Sine,144.000 MHz,Quansheng UV-K6,✅ 32 cm,✅ 8 cm,❌ No Signal
 Samsung S10 FE+,Android / Chrome,48000 Hz,22.5 kHz Sine,144.000 MHz,Quansheng UV-K6,⚠️ 3 cm,❌ No Signal,❌ No Signal
-HP DHE-6000 (PC Speaker),Windows 11 / Chrome,48000 Hz,22.5 kHz Tone,144.000 MHz,Quansheng UV-K6,✅ 14 cm,❌ No Signal,❌ No Signal
+HP DHE-6000 (PC Speaker),Windows 11 / Chrome,48000 Hz,22.5 kHz Sine,144.000 MHz,Quansheng UV-K6,✅ 14 cm,❌ No Signal,❌ No Signal
