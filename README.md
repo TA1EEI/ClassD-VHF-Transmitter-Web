@@ -31,7 +31,7 @@ To verify that desktop Class-D speaker reception correlates with the VHF receive
 - **Radio Lower Volume:** Lowering receiver volume drops the key-up floor by ~17 dB (`−30 dBFS`) while maintaining a similar—and slightly higher—modulation depth of **+3.7 dB** (`95% CI [+3.5, +3.8] dB`), likely reflecting partial input clipping/compression at full volume.
 - **Speaker Only (Radio Off):** Even with ~15 dB stronger `22.5 kHz` acoustic bleed reaching the closer microphone, the key-up floor drops to `−70 dBFS` and sustained audio-band modulation collapses to a negligible **+0.3 dB** residual (`95% CI [+0.1, +0.6] dB`, >50 dB lower in absolute power delta), leaving only transient edge key-clicks.
 
-Raw audio (`Record-7.wav`) and the reproducible analysis script are archived in [`experiments/HP-DHE-6000-Speaker/`](experiment/HP-DHE-6000-Speaker/).
+Raw audio (`Record-7.wav`) and the reproducible analysis script are archived in [`experiment/HP-DHE-6000-Speaker/`](experiment/HP-DHE-6000-Speaker/).
 
 ---
 
@@ -141,7 +141,7 @@ If you reference this browser-based PoC in academic or security research, please
   publisher    = {Zenodo},
   version      = {v1.0.0},
   doi          = {10.5281/zenodo.24866841},
-  url          = [https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web](https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web)
+  url          = {https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web}
 }
 ```
 
