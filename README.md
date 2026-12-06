@@ -7,7 +7,7 @@
 <br /><br />
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=for-the-badge&logo=github)](https://ta1eei.github.io/ClassD-VHF-Transmitter-Web/)
-[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.24866841-007ec6?style=for-the-badge)](https://doi.org/10.5281/zenodo.24866841)
+[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.24866840-007ec6?style=for-the-badge)](https://doi.org/10.5281/zenodo.24866840)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--1628--2183-a6ce39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0001-1628-2183)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
@@ -140,7 +140,7 @@ If you reference this browser-based PoC in academic or security research, please
   year         = {2026},
   publisher    = {Zenodo},
   version      = {v1.1.0},
-  doi          = {10.5281/zenodo.24866841},
+  doi          = {10.5281/zenodo.24866840},
   url          = {https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web}
 }
 ```
