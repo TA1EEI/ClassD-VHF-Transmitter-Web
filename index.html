@@ -34,7 +34,8 @@
     .subtitle { font-size: 0.82rem; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
     .warning {
       background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.4);
-      color: #ffa198; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; margin-bottom: 14px;
+      color: #ffa198; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem;
+      line-height: 1.45; margin-bottom: 14px;
     }
     label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 6px; }
     input[type="text"], select {
@@ -69,11 +70,11 @@
     <div class="card">
       <h1><span id="txLed" class="led"></span>Class-D VHF Transmitter</h1>
       <p class="subtitle">
-        Web Audio API Proof-of-Concept for smartphone Class-D amplifier PWM harmonic OOK/Morse emission (TEMPEST).
+        Web Audio API Proof-of-Concept for commodity Class-D audio amplifier PWM harmonic OOK/Morse emission (TEMPEST) across smartphones, tablets, laptops, and external PC speakers.
       </p>
 
       <div class="warning">
-        Set device media volume to <strong>100%</strong> and place an AM-mode VHF receiver (~144.000 MHz) near the phone speaker/amplifier area. Avoid using headphones.
+        <strong>Setup &amp; Safety:</strong> Disconnect headphones and place an AM-mode VHF receiver (~144.000 MHz) near the speaker, amplifier, or unshielded speaker cable. Set volume to <strong>100%</strong> on mobile/laptop speakers, or start at <strong>40%–60%</strong> on powered PC speakers/amps to protect tweeters.
       </div>
 
       <label for="msgInput">Message (A-Z, 0-9)</label>
@@ -124,14 +125,15 @@
         <span id="srText">Sample Rate: --</span>
       </div>
     </div>
-    
-<div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.74rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px;">
+
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.74rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px;">
       <strong style="color: var(--text);">Disclaimer:</strong> For educational, amateur radio, and hardware security (TEMPEST/EMC) research purposes only. Use at your own risk. The author is not responsible for any device or speaker damage, hearing discomfort, unintended RF interference, or non-compliance with local telecommunications regulations.
     </div>
 
     <div class="meta" style="justify-content: center; margin-top: 6px; font-size: 0.8rem;">
       <span>Made by <a href="https://github.com/TA1EEI" target="_blank" style="font-weight: 600;">TA1EEI</a></span>
     </div>
+  </div>
 
   <script>
     const MORSE = {
