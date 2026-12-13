@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Class-D VHF Transmitter (Web PoC)</title>
+  <title>Class-D VHF Transmitter (Web PoC) — Efe Işık (TA1EEI)</title>
+  <meta name="description" content="Zero-install Web Audio API proof-of-concept demonstrating VHF electromagnetic side-channel emission (TEMPEST) via commodity Class-D audio amplifiers. Research by Efe Işık (TA1EEI)." />
+  <meta name="author" content="Efe Işık (TA1EEI)" />
+  <link rel="canonical" href="https://ta1eei.github.io/ClassD-VHF-Transmitter-Web/" />
   <style>
     :root {
       --bg: #0d1117;
@@ -63,6 +66,7 @@
     }
     .meta { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; margin-top: 10px; }
     a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -130,9 +134,11 @@
       <strong style="color: var(--text);">Disclaimer:</strong> For educational, amateur radio, and hardware security (TEMPEST/EMC) research purposes only. Use at your own risk. The author is not responsible for any device or speaker damage, hearing discomfort, unintended RF interference, or non-compliance with local telecommunications regulations.
     </div>
 
-    <div class="meta" style="justify-content: center; margin-top: 6px; font-size: 0.8rem;">
-      <span>Made by <a href="https://github.com/TA1EEI" target="_blank" style="font-weight: 600;">TA1EEI</a></span>
-    </div>
+    <footer class="meta" style="justify-content: center; gap: 6px; margin-top: 6px; font-size: 0.8rem;">
+      <span>Made by <a href="https://ta1eei.github.io/" rel="author noopener noreferrer" target="_blank" style="font-weight: 600;">Efe Işık (TA1EEI)</a></span>
+      <span>·</span>
+      <a href="https://github.com/TA1EEI/ClassD-VHF-Transmitter-Web" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
   </div>
 
   <script>
